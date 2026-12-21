@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohsinat Ahmed Laboni website</title>
-<meta name="claude:search" content="A one-page academic website for an environmental engineer and air quality researcher. A fixed left sidebar holds her portrait, name, role and profile links while the right column scrolls through About, Research, Experience, Projects, Activities, Blog and Contact. Wintry palette of misty grey, deep teal, lilac and plum. Also known as a personal homepage or research portfolio.">
+<meta name="claude:search" content="A one-page academic website for an environmental engineer and air quality researcher. A fixed left sidebar holds her portrait, name, role and profile links while the right column scrolls through About, Research, Experience, Projects, Activities, Blog and Contact. Wintry palette of misty grey, deep teal, lilac and plum. Also known as a personal homepage or research portfolio. A small saffron-yellow glow trail follows the cursor, and the background tint shifts from lilac to teal as you scroll.">
 <meta name="description" content="Mohsinat Ahmed Laboni — environmental engineer and researcher working on emission inventories and air quality modeling for Bangladesh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,41 @@ main .proj,main .post,main .box,main .edu{transition:transform .2s,box-shadow .2
 </style>
 </head>
 <body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<style>
+#bgfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#bgfx{display:none}}
+</style>
+<script>
+/* background: a small saffron-yellow glow follows the cursor and fades quickly; the page tint shifts from lilac to blue to teal as you scroll */
+{
+const cv=document.getElementById('bgfx'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const STOPS=[[176,140,220],[90,160,240],[40,140,140]];
+const SAFFRON='244,196,48';
+let W=0,H=0,dpr=1,T=[],lx=null,ly=null,raf=0,hue=0,hueT=0;
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const tint=p=>p<.5?mix(STOPS[0],STOPS[1],p*2):mix(STOPS[1],STOPS[2],(p-.5)*2);
+const prog=()=>{const m=document.documentElement.scrollHeight-innerHeight;return m>0?Math.min(1,Math.max(0,scrollY/m)):0;};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);kick();};
+const blob=(x,y,r,c,a)=>{const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2);};
+const draw=()=>{raf=0;hue+=(hueT-hue)*.08;
+ cx.clearRect(0,0,W,H);
+ const c=tint(hue).join(','),c2=tint(Math.min(1,hue+.25)).join(',');
+ blob(W*.08,H*.05,Math.max(W,H)*.55,c,.16);
+ blob(W*.95,H*.98,Math.max(W,H)*.6,c2,.14);
+ for(const p of T){p.age++;const k=1-p.age/p.life;if(k<=0)continue;blob(p.x,p.y,p.r*(1+.4*(1-k)),p.c,.32*k);}
+ T=T.filter(p=>p.age<p.life);
+ if(T.length||Math.abs(hueT-hue)>.002)raf=requestAnimationFrame(draw);};
+const kick=()=>{if(!raf&&!still.matches)raf=requestAnimationFrame(draw);};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY;
+ if(lx===null||Math.hypot(x-lx,y-ly)>14){lx=x;ly=y;T.push({x,y,r:32+Math.random()*18,c:SAFFRON,age:0,life:26});if(T.length>60)T.shift();kick();}},{passive:true});
+addEventListener('scroll',()=>{hueT=prog();kick();},{passive:true});
+addEventListener('resize',size);
+still.addEventListener?.('change',()=>{if(still.matches)cx.clearRect(0,0,W,H);else kick();});
+hueT=hue=prog();size();
+}
+</script>
 
 <style>
 body>nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#194449 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid #194449}
