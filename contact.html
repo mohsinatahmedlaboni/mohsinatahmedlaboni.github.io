@@ -1,171 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Contact – Mohsinat Ahmed Laboni</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --navy:#073259; --sage:#b1bca0; --sage-pale:#f3f5f0; --ink:#1a1a1a; --muted:#555; --font:'Poppins',Arial,sans-serif; --max:900px; }
-    body { font-family:var(--font); color:var(--ink); background:#fff; font-weight:300; font-size:15px; line-height:1.8; }
-    nav { background:var(--navy); position:sticky; top:0; z-index:100; border-bottom:3px solid var(--sage); }
-    .nav-inner { max-width:var(--max); margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:54px; }
-    .nav-brand { color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
-    .nav-brand span { color:var(--sage); }
-    .nav-links { list-style:none; display:flex; gap:2px; }
-    .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:11.5px; font-weight:500; letter-spacing:0.05em; padding:6px 11px; border-radius:4px; transition:all 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(177,188,160,0.25); }
-    .nav-links a.active { color:var(--sage); }
-    .page { max-width:620px; margin:0 auto; padding:64px 24px 80px; }
-    h1 { font-size:36px; font-weight:700; color:var(--navy); margin-bottom:12px; }
-    .intro { color:var(--muted); margin-bottom:36px; }
-    .contact-links { display:flex; flex-direction:column; gap:10px; margin-bottom:44px; }
-    .contact-links a { color:var(--navy); text-decoration:none; font-weight:500; font-size:15px; display:flex; align-items:center; gap:10px; transition:color 0.2s; }
-    .contact-links a:hover { color:var(--sage); }
-    .contact-links a span { font-size:12px; color:var(--muted); font-weight:300; }
-    h2 { font-size:16px; font-weight:600; color:var(--navy); margin-bottom:22px; }
-    .form-group { margin-bottom:18px; }
-    label { display:block; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
-    input, textarea {
-      width:100%; padding:10px 14px;
-      border:1.5px solid #ddd; background:#fff;
-      color:var(--ink); font-family:var(--font);
-      font-size:14px; border-radius:3px;
-      transition:border-color 0.2s; line-height:1.6;
-    }
-    input:focus, textarea:focus { outline:none; border-color:var(--navy); }
-    textarea { min-height:120px; resize:vertical; }
-    .form-submit {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:11px 26px; background:var(--navy); color:#fff;
-      font-family:var(--font); font-size:13px; font-weight:600;
-      letter-spacing:0.06em; border:none; border-radius:3px;
-      cursor:pointer; transition:background 0.2s;
-    }
-    .form-submit:hover { background:#0a4a7a; }
-    .form-submit:disabled { opacity:0.6; cursor:not-allowed; }
-    [data-fs-error] { color:#e63946; font-size:12px; margin-top:4px; display:none; }
-    [data-fs-error]:not(:empty) { display:block; }
-    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color:#e63946; }
-    .success-msg { background:var(--sage-pale); color:var(--navy); padding:14px; border-radius:3px; border-left:3px solid var(--sage); font-size:14px; margin-bottom:20px; display:none; }
-    footer { border-top:1px solid #eee; text-align:center; font-size:12px; color:#aaa; padding:28px 24px; }
-  @media (max-width: 760px) {
-  .nav-inner {
-    height: auto;
-    padding-top: 14px;
-    padding-bottom: 14px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-
-  .nav-links a {
-    font-size: 10px;
-    padding: 5px 7px;
-  }
-
-  .page {
-    padding: 42px 20px 64px;
-  }
-
-  h1 {
-    font-size: 30px;
-    margin-bottom: 24px;
-  }
-
-  h2 {
-    font-size: 12px;
-    margin: 32px 0 12px;
-  }
-
-  body {
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  p {
-    font-size: 14px;
-  }
-
-  ul {
-    padding-left: 18px;
-  }
-
-  ul li {
-    margin-bottom: 8px;
-  }
-}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Mohsinat Ahmed Laboni</title>
+  <meta name="description" content="Get in touch for research collaborations or academic queries.">
+  <meta property="og:title" content="Contact — Mohsinat Ahmed Laboni">
+  <meta property="og:description" content="Get in touch for research collaborations or academic queries.">
+  <meta property="og:image" content="assets/media/portrait.jpg">
+  <meta name="theme-color" content="#073259">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23073259'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23b1bca0'%3EML%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="index.html">Mohsinat <span>A. Laboni</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="experience.html">Experience</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-<div class="page">
-  <h1>Contact</h1>
-  <p class="intro">Feel free to reach out for research collaborations, academic queries, or anything else.</p>
 
-  <div class="contact-links">
-    <a href="mailto:mohsinatahmed@iut-dhaka.edu">✉ mohsinatahmed@iut-dhaka.edu <span>— primary email</span></a>
-    <a href="https://linkedin.com/in/mohsinat-ahmed-laboni" target="_blank">in LinkedIn</a>
-    <a href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank">G Google Scholar</a>
-    <a href="https://orcid.org/0009-0007-2789-8315" target="_blank">◎ ORCID</a>
-    <a href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank">RG ResearchGate</a>
-  </div>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">Mohsinat <em>A. Laboni</em></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li><a class="nav-cv" href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <h2>Send a Message</h2>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h1>Contact</h1>
+        <p class="intro">Feel free to reach out for research collaborations, academic queries, or anything else.</p>
+      </div>
+    </section>
 
-  <div data-fs-success class="success-msg">✓ Message sent! I'll get back to you soon.</div>
-  <div data-fs-error style="background:rgba(230,57,70,0.07);padding:14px;border-radius:3px;border-left:3px solid #e63946;color:#a00;margin-bottom:20px;display:none;"></div>
+    <div class="wrap page-body">
+      <div class="contact-grid">
+        <div class="contact-links">
+          <a class="card contact-link reveal" href="mailto:mohsinatahmed@iut-dhaka.edu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>Email</b><small>mohsinatahmed@iut-dhaka.edu — primary email</small></span></a>
+          <a class="card contact-link reveal" href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener"><span class="ic">in</span><span><b>LinkedIn</b><small>linkedin.com/in/mohsinat-ahmed-laboni</small></span></a>
+          <a class="card contact-link reveal" href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener"><span class="ic">G</span><span><b>Google Scholar</b><small>Publications and citations</small></span></a>
+          <a class="card contact-link reveal" href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener"><span class="ic">iD</span><span><b>ORCID</b><small>0009-0007-2789-8315</small></span></a>
+          <a class="card contact-link reveal" href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener"><span class="ic">RG</span><span><b>ResearchGate</b><small>researchgate.net/profile/Mohsinat-Laboni</small></span></a>
+        </div>
 
-  <form id="contact-form">
-    <div class="form-group">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" placeholder="Your name" data-fs-field required>
-      <span data-fs-error="name"></span>
+        <div class="card form-card reveal">
+          <h2>Send a Message</h2>
+          <div data-fs-success class="success-msg">✓ Message sent! I'll get back to you soon.</div>
+          <div data-fs-error class="error-msg"></div>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" data-fs-field required>
+              <span data-fs-error="name"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" data-fs-field required>
+              <span data-fs-error="email"></span>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Research collaboration / Inquiry" data-fs-field>
+              <span data-fs-error="subject"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Your message..." data-fs-field required></textarea>
+              <span data-fs-error="message"></span>
+            </div>
+            <button type="submit" class="form-submit" data-fs-submit-btn>Send →</button>
+          </form>
+        </div>
+      </div>
     </div>
-    <div class="form-group">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="your@email.com" data-fs-field required>
-      <span data-fs-error="email"></span>
-    </div>
-    <div class="form-group">
-      <label for="subject">Subject</label>
-      <input type="text" id="subject" name="subject" placeholder="Research collaboration / Inquiry" data-fs-field>
-      <span data-fs-error="subject"></span>
-    </div>
-    <div class="form-group">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" placeholder="Your message..." data-fs-field required></textarea>
-      <span data-fs-error="message"></span>
-    </div>
-    <button type="submit" class="form-submit" data-fs-submit-btn>Send →</button>
-  </form>
-</div>
-<footer>© 2026 Mohsinat Ahmed Laboni · Dhaka, Bangladesh</footer>
+  </main>
 
-<script>
-  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-  formspree('initForm', { formElement: '#contact-form', formId: 'xdavkvgo' });
-</script>
-<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-name">Mohsinat <em>Ahmed Laboni</em></div>
+        <div>© 2026 · Dhaka, Bangladesh</div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:mohsinatahmed@iut-dhaka.edu">Email</a>
+        <a href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener">ResearchGate</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#contact-form', formId: 'xdavkvgo' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>

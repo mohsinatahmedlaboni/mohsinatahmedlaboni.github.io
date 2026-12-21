@@ -1,527 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Research – Mohsinat Ahmed Laboni</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --navy: #073259;
-      --sage: #b1bca0;
-      --sage-pale: #f3f5f0;
-      --ink: #1a1a1a;
-      --muted: #555;
-      --font: 'Poppins', Arial, sans-serif;
-      --max: 900px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font);
-      color: var(--ink);
-      background: #fff;
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    nav {
-      background: var(--navy);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 3px solid var(--sage);
-    }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 54px;
-    }
-
-    .nav-brand {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    .nav-brand span {
-      color: var(--sage);
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 2px;
-    }
-
-    .nav-links a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      padding: 6px 11px;
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #fff;
-      background: rgba(177,188,160,0.25);
-    }
-
-    .nav-links a.active {
-      color: var(--sage);
-    }
-
-    .page {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 64px 24px 80px;
-    }
-
-    h1 {
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .intro {
-      color: var(--muted);
-      margin-bottom: 34px;
-      font-size: 15px;
-      max-width: 760px;
-    }
-
-    .interest-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 52px;
-    }
-
-    .tag {
-      padding: 5px 14px;
-      background: var(--sage-pale);
-      color: var(--navy);
-      border: 1.5px solid var(--sage);
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    h2 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--sage);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin: 46px 0 22px;
-    }
-
-    .research-list {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-    }
-
-    .research-item {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 30px;
-      align-items: start;
-      border-top: 1px solid #eee;
-      padding-top: 30px;
-    }
-
-    .research-item:last-child {
-      border-bottom: 1px solid #eee;
-      padding-bottom: 30px;
-    }
-
-    .research-thumb {
-      width: 300px;
-      height: 190px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 2px solid var(--sage);
-      background: var(--sage-pale);
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .research-thumb img,
-    .research-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .research-thumb.image-missing::before {
-      content: attr(data-label);
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--sage);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 16px;
-      border: 2px dashed var(--sage);
-    }
-
-    .placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 2px dashed var(--sage);
-      color: var(--sage);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 16px;
-    }
-
-    .paper-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.45;
-      margin-bottom: 6px;
-    }
-
-    .paper-authors {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-style: italic;
-    }
-
-    .paper-venue {
-      font-size: 13px;
-      color: var(--ink);
-      font-weight: 500;
-      margin-bottom: 9px;
-    }
-
-    .paper-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.75;
-      margin-top: 8px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 3px;
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-
-    .badge-pub {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .badge-review {
-      background: var(--sage-pale);
-      color: var(--navy);
-      border: 1px solid var(--sage);
-    }
-
-    .badge-wip {
-      background: #fff;
-      color: var(--muted);
-      border: 1px solid #ddd;
-    }
-
-    .paper-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .paper-links a {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: none;
-      letter-spacing: 0.05em;
-      border-bottom: 1.5px solid var(--sage);
-      padding-bottom: 1px;
-      transition: color 0.2s;
-    }
-
-    .paper-links a:hover {
-      color: var(--sage);
-    }
-
-    footer {
-      border-top: 1px solid #eee;
-      text-align: center;
-      font-size: 12px;
-      color: #aaa;
-      padding: 28px 24px;
-    }
-
-    @media (max-width: 760px) {
-      .nav-inner {
-        height: auto;
-        padding-top: 14px;
-        padding-bottom: 14px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-      }
-
-      .nav-links a {
-        font-size: 10px;
-        padding: 5px 7px;
-      }
-
-      .research-item {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .research-thumb {
-        width: 100%;
-        height: 240px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — Mohsinat Ahmed Laboni</title>
+  <meta name="description" content="Publications and work in progress on air quality, microplastics and environmental inequality.">
+  <meta property="og:title" content="Research — Mohsinat Ahmed Laboni">
+  <meta property="og:description" content="Publications and work in progress on air quality, microplastics and environmental inequality.">
+  <meta property="og:image" content="assets/media/portrait.jpg">
+  <meta name="theme-color" content="#073259">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23073259'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23b1bca0'%3EML%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="index.html">Mohsinat <span>A. Laboni</span></a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">Mohsinat <em>A. Laboni</em></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html" class="active" aria-current="page">Research</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cv" href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="research.html" class="active">Research</a></li>
-      <li><a href="experience.html">Experience</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="publications.html">Publications</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<div class="page">
-
-  <h1>Research</h1>
-
-  <p class="intro">
-    My research sits at the intersection of environmental engineering, data science, and public health,
-    with a focus on air quality, water treatment, carbon emissions, and urban environmental inequalities
-    in South Asia.
-  </p>
-
-  <div class="interest-tags">
-    <span class="tag">Microplastics</span>
-    <span class="tag">PM₂.₅ &amp; Machine Learning</span>
-    <span class="tag">Carbon Emissions</span>
-    <span class="tag">GIS &amp; Remote Sensing</span>
-    <span class="tag">WASH Inequality</span>
-  </div>
-
-  <h2>Publications</h2>
-
-  <div class="research-list">
-
-    <div class="research-item">
-      <div class="research-thumb" data-label="Water Quality Image">
-        <img src="wqigif.gif" alt="Turag River water quality research"
-             onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Research</span>
+        <h1>Research</h1>
+        <p class="intro">My research sits at the intersection of environmental engineering, data science, and public health, with a focus on air quality, water treatment, carbon emissions, and urban environmental inequalities in South Asia.</p>
+        <div class="chips" style="margin-top:22px"><span class="chip">Microplastics</span><span class="chip">PM₂.₅ &amp; Machine Learning</span><span class="chip">Carbon Emissions</span><span class="chip">GIS &amp; Remote Sensing</span><span class="chip">WASH Inequality</span></div>
       </div>
+    </section>
 
+    <div class="wrap page-body">
+      <section class="section">
+        <h2 class="section-title">Publications <small>3 papers</small></h2>
+        <div class="research-list">
+        <article class="card research-item reveal">
+          <div class="thumb"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/wqi-poster.jpg" aria-label="Turag River water quality research"><source src="assets/media/wqi.mp4" type="video/mp4"></video></div>
+          <div>
+            <h3 class="paper-title">Study of Yearly Variation of Water Quality Parameters and Indices of the Turag River of Bangladesh</h3>
+            <div class="paper-authors">Laboni, M. A., Tashfiah, R., &amp; Ahsan, A.</div>
+            <div class="paper-venue"><span class="badge badge-pub">Published</span>Proceedings of the 7th International Conference on Advances in Civil Engineering · Paper ID 400 · 2024 · pp. 3316–3323</div>
+            <p class="paper-desc">This study examines yearly variation in water quality parameters and indices of the Turag River, highlighting environmental pressure on an important urban water body in Bangladesh.</p>
+            <div class="paper-links"><a href="https://www.researchgate.net/publication/397638564_Study_of_yearly_variation_of_water_quality_parameters_and_indices_of_the_Turag_river_of_Bangladesh" target="_blank" rel="noopener">ResearchGate <svg width=14 height=14 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card research-item reveal">
+          <div class="thumb"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/pm2.5-poster.jpg" aria-label="PM2.5 prediction in Dhaka using machine learning"><source src="assets/media/pm2.5.mp4" type="video/mp4"></video></div>
+          <div>
+            <h3 class="paper-title">A Data-Driven Approach to PM₂.₅ Prediction in Dhaka Using Machine Learning Techniques</h3>
+            <div class="paper-authors">Laboni, M. A., Tashfiah, R., &amp; Ahsan, A.</div>
+            <div class="paper-venue"><span class="badge badge-pub">Published</span>Proceedings of the International Conference on Civil Engineering Research &amp; Innovations · Paper ID 634 · 2025 · pp. 2891–2896</div>
+            <p class="paper-desc">This work applies machine learning techniques to predict PM₂.₅ concentration patterns in Dhaka, supporting data-driven air quality assessment in a dense urban context.</p>
+            <div class="paper-links"><a href="https://www.researchgate.net/publication/399962032_A_Data-Driven_Approach_to_PM25_Prediction_in_Dhaka_using_Machine_Learning_Techniques" target="_blank" rel="noopener">ResearchGate <svg width=14 height=14 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card research-item reveal">
+          <div class="thumb"><img src="assets/media/prantor.jpg" alt="WASH inequality research in Dhaka slums" loading="lazy"></div>
+          <div>
+            <h3 class="paper-title">Rights and Realities: Evaluating WASH Inequalities in Slums Across Dhaka’s Two City Corporations</h3>
+            <div class="paper-authors">Rimi, N. A., Prantor, R. M., Absar, N. M., Laboni, M. A., Fariha, Z., &amp; Sharaf, K.</div>
+            <div class="paper-venue"><span class="badge badge-pub">Published</span>International Conference on Climate Extremes, Disasters, Anticipatory Actions and Human Health · CEDAAH-2026</div>
+            <p class="paper-desc">This study evaluates WASH inequalities in slum communities across Dhaka’s two city corporations, focusing on urban vulnerability, public health, and unequal access to essential services.</p>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">Work in Progress</h2>
+        <div class="research-list">
+        <article class="card research-item reveal">
+          <div class="thumb"><img src="assets/media/mpjournal.jpg" alt="Microplastic treatment research" loading="lazy"></div>
+          <div>
+            <h3 class="paper-title">Predicting and Enhancing Microplastics Removal: A Data-Driven Mixture-of-Experts Approach for Coagulant-Specific Performance</h3>
+            <div class="paper-authors">Laboni, M. A., Prantor, R. M., Karim, M. R., Islam, M. S., Baki, A. B. M., Sadiqa, W., Nabila, A. T., &amp; Andaluri, G.</div>
+            <div class="paper-venue"><span class="badge badge-review">Submitted</span>Submitted for journal publication · 2025</div>
+            <p class="paper-desc">This study investigates microplastic removal performance using data-driven modeling and coagulant-specific analysis, connecting experimental water treatment outcomes with machine learning-based prediction.</p>
+          </div>
+        </article>
+        <article class="card research-item reveal">
+          <div class="thumb"><img src="assets/media/mproad.jpg" alt="Urban road dust microplastic research in Dhaka" loading="lazy"></div>
+          <div>
+            <h3 class="paper-title">Microplastic Abundance in Urban Road Dust Across Dhaka City, Bangladesh: A Probabilistic Modelling Approach</h3>
+            <div class="paper-venue"><span class="badge badge-wip">In Progress</span>Expected submission · 2026</div>
+            <p class="paper-desc">This ongoing research investigates microplastic abundance in road dust across Dhaka City, using probabilistic modelling to better understand urban environmental contamination patterns.</p>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <div>
-        <div class="paper-title">
-          Study of Yearly Variation of Water Quality Parameters and Indices of the Turag River of Bangladesh
-        </div>
-
-        <div class="paper-authors">
-          Laboni, M. A., Tashfiah, R., &amp; Ahsan, A.
-        </div>
-
-        <div class="paper-venue">
-          <span class="badge badge-pub">Published</span>
-          Proceedings of the 7th International Conference on Advances in Civil Engineering · Paper ID 400 · 2024 · pp. 3316–3323
-        </div>
-
-        <div class="paper-links">
-          <a href="https://www.researchgate.net/publication/397638564_Study_of_yearly_variation_of_water_quality_parameters_and_indices_of_the_Turag_river_of_Bangladesh" target="_blank" rel="noopener">ResearchGate</a>
-        </div>
-
-        <p class="paper-desc">
-          This study examines yearly variation in water quality parameters and indices of the Turag River,
-          highlighting environmental pressure on an important urban water body in Bangladesh.
-        </p>
+        <div class="footer-name">Mohsinat <em>Ahmed Laboni</em></div>
+        <div>© 2026 · Dhaka, Bangladesh</div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:mohsinatahmed@iut-dhaka.edu">Email</a>
+        <a href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener">ResearchGate</a>
       </div>
     </div>
+  </footer>
 
-    <div class="research-item">
-      <div class="research-thumb" data-label="PM₂.₅ Prediction Image">
-        <img src="pm2.5gif.gif" alt="PM2.5 prediction in Dhaka using machine learning"
-             onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
-      </div>
-
-      <div>
-        <div class="paper-title">
-          A Data-Driven Approach to PM₂.₅ Prediction in Dhaka Using Machine Learning Techniques
-        </div>
-
-        <div class="paper-authors">
-          Laboni, M. A., Tashfiah, R., &amp; Ahsan, A.
-        </div>
-
-        <div class="paper-venue">
-          <span class="badge badge-pub">Published</span>
-          Proceedings of the International Conference on Civil Engineering Research &amp; Innovations · Paper ID 634 · 2025 · pp. 2891–2896
-        </div>
-
-        <div class="paper-links">
-          <a href="https://www.researchgate.net/publication/399962032_A_Data-Driven_Approach_to_PM25_Prediction_in_Dhaka_using_Machine_Learning_Techniques" target="_blank" rel="noopener">ResearchGate</a>
-        </div>
-
-        <p class="paper-desc">
-          This work applies machine learning techniques to predict PM₂.₅ concentration patterns in Dhaka,
-          supporting data-driven air quality assessment in a dense urban context.
-        </p>
-      </div>
-    </div>
-
-    <div class="research-item">
-      <div class="research-thumb" data-label="WASH Inequality Image">
-        <img src="prantor.png" alt="WASH inequality research in Dhaka slums"
-             onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
-      </div>
-
-      <div>
-        <div class="paper-title">
-          Rights and Realities: Evaluating WASH Inequalities in Slums Across Dhaka’s Two City Corporations
-        </div>
-
-        <div class="paper-authors">
-          Rimi, N. A., Prantor, R. M., Absar, N. M., Laboni, M. A., Fariha, Z., &amp; Sharaf, K.
-        </div>
-
-        <div class="paper-venue">
-          <span class="badge badge-pub">Published</span>
-          International Conference on Climate Extremes, Disasters, Anticipatory Actions and Human Health · CEDAAH-2026
-        </div>
-
-        <p class="paper-desc">
-          This study evaluates WASH inequalities in slum communities across Dhaka’s two city corporations,
-          focusing on urban vulnerability, public health, and unequal access to essential services.
-        </p>
-      </div>
-    </div>
-
-  </div>
-
-  <h2>Work in Progress</h2>
-
-  <div class="research-list">
-
-    <div class="research-item">
-      <div class="research-thumb" data-label="Microplastic Treatment Image">
-        <img src="mpjournal.png" alt="Microplastic treatment research"
-             onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
-      </div>
-
-      <div>
-        <div class="paper-title">
-          Predicting and Enhancing Microplastics Removal: A Data-Driven Mixture-of-Experts Approach for Coagulant-Specific Performance
-        </div>
-
-        <div class="paper-authors">
-          Laboni, M. A., Prantor, R. M., Karim, M. R., Islam, M. S., Baki, A. B. M., Sadiqa, W., Nabila, A. T., &amp; Andaluri, G.
-        </div>
-
-        <div class="paper-venue">
-          <span class="badge badge-review">Submitted</span>
-          Submitted for journal publication · 2025
-        </div>
-
-        <p class="paper-desc">
-          This study investigates microplastic removal performance using data-driven modeling and
-          coagulant-specific analysis, connecting experimental water treatment outcomes with machine
-          learning-based prediction.
-        </p>
-      </div>
-    </div>
-
-    <div class="research-item">
-      <div class="research-thumb" data-label="Road Dust Microplastic Image">
-        <img src="mproad.png" alt="Urban road dust microplastic research in Dhaka"
-             onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
-      </div>
-
-      <div>
-        <div class="paper-title">
-          Microplastic Abundance in Urban Road Dust Across Dhaka City, Bangladesh: A Probabilistic Modelling Approach
-        </div>
-
-        <div class="paper-venue">
-          <span class="badge badge-wip">In Progress</span>
-          Expected submission · 2026
-        </div>
-
-        <p class="paper-desc">
-          This ongoing research investigates microplastic abundance in road dust across Dhaka City,
-          using probabilistic modelling to better understand urban environmental contamination patterns.
-        </p>
-      </div>
-    </div>
-
-  </div>
-
-</div>
-
-<footer>© 2026 Mohsinat Ahmed Laboni · Dhaka, Bangladesh</footer>
-
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>

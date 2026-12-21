@@ -1,331 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Projects – Mohsinat Ahmed Laboni</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --navy: #073259;
-      --sage: #b1bca0;
-      --sage-pale: #f3f5f0;
-      --ink: #1a1a1a;
-      --muted: #555;
-      --font: 'Poppins', Arial, sans-serif;
-      --max: 900px;
-    }
-
-    body {
-      font-family: var(--font);
-      color: var(--ink);
-      background: #fff;
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    nav {
-      background: var(--navy);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 3px solid var(--sage);
-    }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 54px;
-    }
-
-    .nav-brand {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    .nav-brand span {
-      color: var(--sage);
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 2px;
-    }
-
-    .nav-links a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      padding: 6px 11px;
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #fff;
-      background: rgba(177,188,160,0.25);
-    }
-
-    .nav-links a.active {
-      color: var(--sage);
-    }
-
-    .page {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 64px 24px 80px;
-    }
-
-    h1 {
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .intro {
-      color: var(--muted);
-      margin-bottom: 52px;
-    }
-
-    .project {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 30px;
-      align-items: start;
-      padding: 36px 0;
-      border-top: 1px solid #eee;
-    }
-
-    .project:last-child {
-      border-bottom: 1px solid #eee;
-    }
-
-    .project-img-placeholder {
-      width: 300px;
-      height: 190px;
-      background: var(--sage-pale);
-      border: 2px dashed var(--sage);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .project-img-placeholder img,
-    .project-img-placeholder video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-img-placeholder.placeholder-text {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--sage);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 16px;
-    }
-
-    .project-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-      line-height: 1.35;
-    }
-
-    .project-meta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--sage);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .project-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 12px;
-    }
-
-    .tag-row {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 10px;
-      background: var(--sage-pale);
-      color: var(--navy);
-      border: 1px solid var(--sage);
-      border-radius: 3px;
-    }
-
-    .project-link {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 13px;
-      text-decoration: none;
-      border-bottom: 1px solid var(--sage);
-    }
-
-    .project-link:hover {
-      color: var(--sage);
-    }
-
-    footer {
-      border-top: 1px solid #eee;
-      text-align: center;
-      font-size: 12px;
-      color: #aaa;
-      padding: 28px 24px;
-    }
-
-    @media (max-width: 680px) {
-      .nav-inner {
-        height: auto;
-        padding-top: 14px;
-        padding-bottom: 14px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-      }
-
-      .nav-links a {
-        font-size: 10px;
-        padding: 5px 7px;
-      }
-
-      .project {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .project-img-placeholder {
-        width: 100%;
-        height: 240px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Mohsinat Ahmed Laboni</title>
+  <meta name="description" content="Research and applied engineering projects.">
+  <meta property="og:title" content="Projects — Mohsinat Ahmed Laboni">
+  <meta property="og:description" content="Research and applied engineering projects.">
+  <meta property="og:image" content="assets/media/portrait.jpg">
+  <meta name="theme-color" content="#073259">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23073259'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23b1bca0'%3EML%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="index.html">Mohsinat <span>A. Laboni</span></a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">Mohsinat <em>A. Laboni</em></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cv" href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="experience.html">Experience</a></li>
-      <li><a href="projects.html" class="active">Projects</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<div class="page">
-  <h1>Projects</h1>
-
-  <p class="intro">
-    A selection of research and applied engineering projects.
-  </p>
-  
-  <div class="project">
-    <div class="project-img-placeholder">
-      <img src="carbobon_github.png" alt="CarboBon PROGRESS project model dashboard">
-    </div>
-
-    <div>
-      <div class="project-meta">Carbon Accounting</div>
-
-      <div class="project-title">
-        Promoting Green Growth in the Ready-Made Garments Sector through Skills (PROGRESS) — CarboBon
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Projects</span>
+        <h1>Projects</h1>
+        <p class="intro">A selection of research and applied engineering projects.</p>
       </div>
+    </section>
 
-      <p class="project-desc">
-        GHG Protocol-aligned emissions analysis for carbon offset projects in biochar, sustainable agriculture,
-        and biogas sectors, including digital MRV tool development.
-      </p>
-
-      <div class="tag-row">
-        <span class="tag">GHG Protocol</span>
-        <span class="tag">IPCC</span>
-        <span class="tag">ISO 14064</span>
-        <span class="tag">Excel</span>
-      </div>
+    <div class="wrap page-body">
+        <article class="card project reveal">
+          <div class="thumb"><img src="assets/media/carbobon.jpg" alt="CarboBon PROGRESS project model dashboard" loading="lazy"></div>
+          <div>
+            <div class="project-meta">Carbon Accounting</div>
+            <h3 class="project-title">Promoting Green Growth in the Ready-Made Garments Sector through Skills (PROGRESS) — CarboBon</h3>
+            <p class="project-desc">GHG Protocol-aligned emissions analysis for carbon offset projects in biochar, sustainable agriculture, and biogas sectors, including digital MRV tool development.</p>
+            <div class="chips"><span class="tag">GHG Protocol</span><span class="tag">IPCC</span><span class="tag">ISO 14064</span><span class="tag">Excel</span></div>
+          </div>
+        </article>
+        <article class="card project reveal">
+          <div class="thumb"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/skarion-poster.jpg" aria-label="Fiber network representative image"><source src="assets/media/skarion.mp4" type="video/mp4"></video></div>
+          <div>
+            <div class="project-meta">Telecom · Infrastructure</div>
+            <h3 class="project-title">XGS-PON Fiber Network Design in Holly Springs and Greensboro — Skarion</h3>
+            <p class="project-desc">High-level design for XGS-PON fiber infrastructure. Designed 400,000+ ft of network and led 500+ residential fiber deployments, supporting $2.8M+ in procurement.</p>
+            <div class="chips"><span class="tag">AutoCAD</span><span class="tag">GIS</span><span class="tag">Telecom</span></div>
+          </div>
+        </article>
     </div>
-  </div>
+  </main>
 
-  <div class="project">
-    <div class="project-img-placeholder">
-      <img src="skarion.gif" alt="Fiber Network representative image">
-    </div>
-
-    <div>
-      <div class="project-meta">Telecom · Infrastructure</div>
-
-      <div class="project-title">
-        XGS-PON Fiber Network Design in Holly Springs and Greensboro — Skarion
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-name">Mohsinat <em>Ahmed Laboni</em></div>
+        <div>© 2026 · Dhaka, Bangladesh</div>
       </div>
-
-      <p class="project-desc">
-        High-level design for XGS-PON fiber infrastructure. Designed 400,000+ ft of network and led
-        500+ residential fiber deployments, supporting $2.8M+ in procurement.
-      </p>
-
-      <div class="tag-row">
-        <span class="tag">AutoCAD</span>
-        <span class="tag">GIS</span>
-        <span class="tag">Telecom</span>
+      <div class="footer-links">
+        <a href="mailto:mohsinatahmed@iut-dhaka.edu">Email</a>
+        <a href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener">ResearchGate</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-</div>
-
-<footer>© 2026 Mohsinat Ahmed Laboni · Dhaka, Bangladesh</footer>
-
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>

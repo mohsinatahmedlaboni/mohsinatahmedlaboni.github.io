@@ -1,337 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Mohsinat Ahmed Laboni</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --navy: #073259;
-      --sage: #b1bca0;
-      --sage-pale: #f3f5f0;
-      --ink: #1a1a1a;
-      --muted: #555;
-      --font: 'Poppins', Arial, sans-serif;
-      --max: 900px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font);
-      color: var(--ink);
-      background: #fff;
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    nav {
-      background: var(--navy);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 3px solid var(--sage);
-    }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 54px;
-    }
-
-    .nav-brand {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.02em;
-    }
-
-    .nav-brand span {
-      color: var(--sage);
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 2px;
-    }
-
-    .nav-links a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      padding: 6px 11px;
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #fff;
-      background: rgba(177,188,160,0.25);
-    }
-
-    .nav-links a.active {
-      color: var(--sage);
-    }
-
-    .page {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 64px 24px 80px;
-    }
-
-    .home-grid {
-      display: grid;
-      grid-template-columns: 1fr 200px;
-      gap: 56px;
-      align-items: start;
-    }
-
-    .home-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--sage);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-
-    .home-name {
-      font-size: clamp(32px, 5.5vw, 52px);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-
-    .home-name .first-name {
-      color: var(--navy);
-      display: inline-block;
-    }
-
-    .home-name .last-name {
-      color: var(--sage);
-      display: inline-block;
-    }
-
-    .home-bio {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.9;
-    }
-
-    .home-bio p + p {
-      margin-top: 14px;
-    }
-
-    .home-bio strong {
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    .home-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 32px;
-    }
-
-    .home-links a {
-      color: var(--navy);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 7px 16px;
-      border: 2px solid var(--navy);
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-
-    .home-links a:hover {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .home-links a.filled {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .home-links a.filled:hover {
-      background: transparent;
-      color: var(--navy);
-    }
-
-    .photo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .photo-wrap img {
-      width: 185px;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 3px solid var(--sage);
-      display: block;
-    }
-
-    .photo-placeholder {
-      width: 185px;
-      height: 230px;
-      background: var(--sage-pale);
-      border: 2px dashed var(--sage);
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--sage);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .affil-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-top: 36px;
-      flex-wrap: wrap;
-      opacity: 0.55;
-      filter: grayscale(1);
-    }
-
-    .affil-row img {
-      height: 28px;
-      object-fit: contain;
-    }
-
-    footer {
-      border-top: 1px solid #eee;
-      text-align: center;
-      font-size: 12px;
-      color: #aaa;
-      padding: 28px 24px;
-    }
-
-    @media (max-width: 680px) {
-      .home-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-wrap {
-        align-items: flex-start;
-      }
-
-      .nav-inner {
-        height: auto;
-        padding-top: 14px;
-        padding-bottom: 14px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-      }
-
-      .nav-links a {
-        font-size: 10px;
-        padding: 5px 7px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohsinat Ahmed Laboni — Environmental Engineer &amp; Researcher</title>
+  <meta name="description" content="Research Assistant (University of Washington &amp; BUET) working on emission inventories and air quality modelling for Bangladesh.">
+  <meta property="og:title" content="Mohsinat Ahmed Laboni — Environmental Engineer &amp; Researcher">
+  <meta property="og:description" content="Research Assistant (University of Washington &amp; BUET) working on emission inventories and air quality modelling for Bangladesh.">
+  <meta property="og:image" content="assets/media/portrait.jpg">
+  <meta name="theme-color" content="#073259">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23073259'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23b1bca0'%3EML%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a class="nav-brand" href="index.html">Mohsinat <span>A. Laboni</span></a>
-
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="index.html">Mohsinat <em>A. Laboni</em></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
       <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="experience.html">Experience</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener">CV</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-cv" href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener">CV</a></li>
       </ul>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <div class="page">
-    <div class="home-grid">
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Environmental Engineer &amp; Researcher</span>
+          <h1>Mohsinat <em>Ahmed Laboni</em></h1>
+          <div class="bio">
+            <p>
+              Research Assistant jointly affiliated with the
+              <strong>University of Washington</strong> and
+              <strong>Bangladesh University of Engineering &amp; Technology (BUET)</strong>,
+              working on high-resolution national emission inventories and air quality modelling for Bangladesh.
+            </p>
+            <p>
+              B.Sc. in Civil Engineering (Environmental) from
+              the Islamic University of Technology (IUT).
+              Research spans quantification, characterization, and removal of microplastics from environmental systems,
+              PM₂.₅ prediction via machine learning, and carbon emissions analysis.
+            </p>
+          </div>
+          <div class="btn-row">
+          <a class="btn primary" href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>
+          <a class="btn" href="mailto:mohsinatahmed@iut-dhaka.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="btn" href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn" href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener">ResearchGate</a>
+          </div>
+          <div class="affil">
+            <span>University of Washington</span>
+            <span>BUET</span>
+            <span>IUT</span>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="assets/media/portrait.jpg" alt="Mohsinat Ahmed Laboni" width="640" height="640">
+          <figcaption><b>Dhaka, Bangladesh</b>Air quality · Emissions</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section page-body">
+      <div class="wrap">
+        <h2 class="section-title">Research focus</h2>
+        <div class="focus-grid">
+        <a class="card focus reveal" href="research.html">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></div>
+          <h3>Air quality &amp; emissions</h3>
+          <p>High-resolution national emission inventories, air quality modelling and PM₂.₅ prediction for Bangladesh.</p>
+          <span class="more">See research →</span>
+        </a>
+        <a class="card focus reveal" href="research.html">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><circle cx="10" cy="14" r="1"/><circle cx="14" cy="16" r="1"/></svg></div>
+          <h3>Microplastics</h3>
+          <p>Quantification, characterization, and removal of microplastics from environmental systems.</p>
+          <span class="more">See research →</span>
+        </a>
+        <a class="card focus reveal" href="research.html">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-6 10-8"/></svg></div>
+          <h3>Carbon emissions</h3>
+          <p>Carbon emissions analysis aligned with the GHG Protocol, IPCC guidelines and ISO 14064.</p>
+          <span class="more">See research →</span>
+        </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <div>
-        <p class="home-title">Environmental Engineer &amp; Researcher</p>
-
-        <h1 class="home-name">
-          <span class="first-name">Mohsinat</span><br>
-          <span class="last-name">Ahmed Laboni</span>
-        </h1>
-
-        <div class="home-bio">
-          <p>
-            Research Assistant jointly affiliated with the
-            <strong>University of Washington</strong> and
-            <strong>Bangladesh University of Engineering &amp; Technology (BUET)</strong>,
-            working on high-resolution national emission inventories and air quality modelling for Bangladesh.
-          </p>
-
-          <p>
-            B.Sc. in Civil Engineering (Environmental) from
-            the Islamic University of Technology (IUT).
-            Research spans quantification, characterization, and removal of microplastics from environmental systems,
-            PM₂.₅ prediction via machine learning, and carbon emissions analysis.
-          </p>
-        </div>
-
-        <div class="home-links">
-          <a class="filled" href="Mohsinat_CV_PrM.pdf" target="_blank" rel="noopener">CV</a>
-          <a href="mailto:mohsinatahmed@iut-dhaka.edu">Email</a>
-          <a href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener">ORCID</a>
-          <a href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener">ResearchGate</a>
-        </div>
+        <div class="footer-name">Mohsinat <em>Ahmed Laboni</em></div>
+        <div>© 2026 · Dhaka, Bangladesh</div>
       </div>
-
-      <div class="photo-wrap">
-        <img src="github_cr_picture.jpeg" alt="Mohsinat Ahmed Laboni">
+      <div class="footer-links">
+        <a href="mailto:mohsinatahmed@iut-dhaka.edu">Email</a>
+        <a href="https://scholar.google.com/citations?user=O_qegIwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/mohsinat-ahmed-laboni-23269a218" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0007-2789-8315" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://researchgate.net/profile/Mohsinat-Laboni" target="_blank" rel="noopener">ResearchGate</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <footer>© 2026 Mohsinat Ahmed Laboni · Dhaka, Bangladesh</footer>
-
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
