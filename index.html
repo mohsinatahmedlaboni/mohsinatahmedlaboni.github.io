@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohsinat Ahmed Laboni website</title>
-<meta name="claude:search" content="A one-page academic website for an environmental engineer and air quality researcher. A fixed left sidebar holds her portrait, name, role and profile links while the right column scrolls through About, Research, Experience, Projects, Activities, Blog and Contact. Wintry palette of misty grey, deep teal, lilac and plum. Also known as a personal homepage or research portfolio. A small saffron-yellow glow trail follows the cursor, and the background tint shifts from lilac to teal as you scroll.">
+<meta name="claude:search" content="A one-page academic website for an environmental engineer and air quality researcher. A fixed left sidebar holds her portrait, name, role and profile links while the right column scrolls through About, Research, Experience, Projects, Activities, Blog and Contact. Wintry palette of misty grey, deep teal, lilac and plum. Also known as a personal homepage or research portfolio. A thin lime-green glow trail follows the cursor, and the background tint shifts from lilac to teal as you scroll.">
 <meta name="description" content="Mohsinat Ahmed Laboni — environmental engineer and researcher working on emission inventories and air quality modeling for Bangladesh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,12 +41,12 @@ main .proj,main .post,main .box,main .edu{transition:transform .2s,box-shadow .2
 @media (prefers-reduced-motion:reduce){#bgfx{display:none}}
 </style>
 <script>
-/* background: a small saffron-yellow glow follows the cursor and fades quickly; the page tint shifts from lilac to blue to teal as you scroll */
+/* background: a thin lime-green glow follows the cursor and fades quickly; the page tint shifts from lilac to blue to teal as you scroll */
 {
 const cv=document.getElementById('bgfx'),cx=cv.getContext('2d');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const STOPS=[[176,140,220],[90,160,240],[40,140,140]];
-const SAFFRON='244,196,48';
+const LIME='50,205,50';
 let W=0,H=0,dpr=1,T=[],lx=null,ly=null,raf=0,hue=0,hueT=0;
 const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
 const tint=p=>p<.5?mix(STOPS[0],STOPS[1],p*2):mix(STOPS[1],STOPS[2],(p-.5)*2);
@@ -63,7 +63,7 @@ const draw=()=>{raf=0;hue+=(hueT-hue)*.08;
  if(T.length||Math.abs(hueT-hue)>.002)raf=requestAnimationFrame(draw);};
 const kick=()=>{if(!raf&&!still.matches)raf=requestAnimationFrame(draw);};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY;
- if(lx===null||Math.hypot(x-lx,y-ly)>14){lx=x;ly=y;T.push({x,y,r:32+Math.random()*18,c:SAFFRON,age:0,life:26});if(T.length>60)T.shift();kick();}},{passive:true});
+ if(lx===null||Math.hypot(x-lx,y-ly)>14){lx=x;ly=y;T.push({x,y,r:15+Math.random()*9,c:LIME,age:0,life:26});if(T.length>60)T.shift();kick();}},{passive:true});
 addEventListener('scroll',()=>{hueT=prog();kick();},{passive:true});
 addEventListener('resize',size);
 still.addEventListener?.('change',()=>{if(still.matches)cx.clearRect(0,0,W,H);else kick();});
